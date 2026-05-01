@@ -1,0 +1,96 @@
+/* ── Reveal on scroll — blur + slide ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(8px);
+  transition: opacity 0.75s ease, transform 0.75s ease, filter 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ── Stagger children ── */
+.services-grid .card:nth-child(1) { transition-delay: 0.05s; }
+.services-grid .card:nth-child(2) { transition-delay: 0.18s; }
+.services-grid .card:nth-child(3) { transition-delay: 0.31s; }
+.services-grid .card:nth-child(4) { transition-delay: 0.44s; }
+
+.why-grid .why-item:nth-child(1) { transition-delay: 0.05s; }
+.why-grid .why-item:nth-child(2) { transition-delay: 0.18s; }
+.why-grid .why-item:nth-child(3) { transition-delay: 0.31s; }
+.why-grid .why-item:nth-child(4) { transition-delay: 0.44s; }
+
+/* ── Aurora blob animations ── */
+@keyframes aurora-1 {
+  0%,  100% { transform: translate(0%,   0%)   scale(1);    }
+  25%        { transform: translate(12%,  -18%) scale(1.15); }
+  50%        { transform: translate(-8%,  14%)  scale(0.9);  }
+  75%        { transform: translate(9%,   -9%)  scale(1.1);  }
+}
+@keyframes aurora-2 {
+  0%,  100% { transform: translate(0%,   0%)   scale(1);    }
+  25%        { transform: translate(-18%, 12%)  scale(1.1);  }
+  50%        { transform: translate(14%,  -18%) scale(0.85); }
+  75%        { transform: translate(-7%,  10%)  scale(1.2);  }
+}
+@keyframes aurora-3 {
+  0%,  100% { transform: translate(0%,   0%)   scale(1);    }
+  33%        { transform: translate(18%,  8%)   scale(1.2);  }
+  66%        { transform: translate(-12%, -8%)  scale(0.9);  }
+}
+
+/* ── Hero badge pulse glow ── */
+@keyframes pulse-glow {
+  0%,  100% { box-shadow: 0 0 8px  rgba(0, 212, 255, 0.2); }
+  50%        { box-shadow: 0 0 28px rgba(0, 212, 255, 0.55), 0 0 50px rgba(0, 212, 255, 0.15); }
+}
+.hero-badge { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* ── Scroll indicator bounce ── */
+@keyframes scroll-bounce {
+  0%,  100% { transform: translateY(0);   opacity: 1;   }
+  50%        { transform: translateY(8px); opacity: 0.3; }
+}
+.scroll-indicator-dot { animation: scroll-bounce 2.2s ease-in-out infinite; }
+
+/* ── Gradient shift (progress bar & decorative lines) ── */
+@keyframes gradient-shift {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ── Card shine sweep ── */
+@keyframes card-shine {
+  0%   { transform: translateX(-180%) rotate(20deg); }
+  100% { transform: translateX(200%)  rotate(20deg); }
+}
+
+/* ── Animated gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 40%, #a855f7 80%, var(--color-primary) 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-text-shift 5s ease infinite;
+}
+@keyframes gradient-text-shift {
+  0%,  100% { background-position: 0%   50%; }
+  50%        { background-position: 100% 50%; }
+}
+
+
+/* ── Button shimmer on hover ── */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: none;
+}
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary:hover::after { animation: card-shine 0.65s ease; }
